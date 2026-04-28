@@ -1,0 +1,48 @@
+
+## 📝 Paso 2: Crear el archivo `.gitignore`
+
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials
+config/database.yaml
+.env
+*.pem
+
+# Logs
+*.log
+logs/
+
+# Reports
+#*.pdf
+!reports/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+
+# Streamlit
+.streamlit/secrets.toml

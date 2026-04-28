@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Demográfico - Cagua</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2E86AB 0%, #1B4965 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #2E86AB;
+        }
+        
+        .kpi-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2E86AB;
+        }
+        
+        .kpi-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #1B4965;
+            border-bottom: 2px solid #2E86AB;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .section h3 {
+            color: #2E86AB;
+            margin: 20px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #2E86AB;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .insight-box {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #00acc1;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-left: 4px solid #ff9800;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.8em;
+            border-top: 1px solid #ddd;
+            margin-top: 30px;
+        }
+        
+        .chart-container {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Reporte Demográfico y de Salud</h1>
+            <p>Cagua | Municipio Sucre, Estado Aragua</p>
+            <p>Período: Enero - Agosto 2023 | Generado: 27/04/2026 10:02</p>
+        </div>
+        
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-number">3,104</div>
+                <div class="kpi-label">👥 Población Total</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-number">52.9%</div>
+                <div class="kpi-label">👩 Porcentaje Mujeres</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-number">47.1%</div>
+                <div class="kpi-label">👨 Porcentaje Hombres</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-number">17.6</div>
+                <div class="kpi-label">📊 Índice de Rosset</div>
+            </div>
+        </div>
+        
+        <!-- Gráfico de Población -->
+        <div class="section">
+            <h2>📈 Distribución de la Población</h2>
+            <div id="populationChart" class="chart-container"></div>
+        </div>
+        
+        <!-- Estructura Etaria -->
+        <div class="section">
+            <h2>👶👵 Estructura Etaria</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-number">596</div>
+                    <div class="kpi-label">Menores de 15 años</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number">2,133</div>
+                    <div class="kpi-label">Adultos (15-64 años)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number">375</div>
+                    <div class="kpi-label">Adultos Mayores (65+)</div>
+                </div>
+            </div>
+            
+            <div class="insight-box">
+                <strong>📊 Indicador de Envejecimiento:</strong> El Índice de Rosset de 17.6 indica 
+                <strong>vejez demográfica</strong>. 
+                Esto implica mayor demanda de servicios de salud para adultos mayores.
+            </div>
+        </div>
+        
+        <!-- Enfermedades Crónicas -->
+        <div class="section">
+            <h2>🩺 Enfermedades Crónicas</h2>
+            <div id="morbidityChart" class="chart-container"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Enfermedad</th>
+                        <th>Casos</th>
+                        <th>Prevalencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>HTA</td><td>469</td><td>53.5%</td></tr><tr><td>Asma Bronquial</td><td>106</td><td>14.6%</td></tr><tr><td>Diabetes Mellitus</td><td>89</td><td>14.1%</td></tr><tr><td>Hipertiroidismo</td><td>21</td><td>7.4%</td></tr><tr><td>Epilepsia</td><td>3</td><td>3.6%</td></tr><tr><td>Cardiopat├¡a isqu├®mica</td><td>17</td><td>3.0%</td></tr><tr><td>ECV</td><td>12</td><td>0.5%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Factores de Riesgo -->
+        <div class="section">
+            <h2>⚠️ Factores de Riesgo Modificables</h2>
+            <div id="riskChart" class="chart-container"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Factor de Riesgo</th>
+                        <th>Personas Afectadas</th>
+                        <th>% de la Población</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Sedentarismo</td><td>300</td><td>29.0%</td></tr><tr><td>Malos h├íbitos alimentarios</td><td>269</td><td>8.0%</td></tr><tr><td>Obesidad</td><td>190</td><td>5.0%</td></tr><tr><td>Accidentes</td><td>52</td><td>2.0%</td></tr><tr><td>Conducta sexual inadecuada</td><td>27</td><td>1.0%</td></tr>
+                </tbody>
+            </table>
+            
+            <div class="warning-box">
+                <strong>⚠️ Alerta:</strong> El sedentarismo afecta al 29.0% de la población. 
+                Se recomienda implementar un programa de actividad física comunitaria.
+            </div>
+        </div>
+        
+        <!-- Conclusiones -->
+        <div class="section">
+            <h2>📌 Conclusiones</h2>
+            <ul style="margin-left: 20px;">
+                <li>La comunidad presenta un perfil de <strong>envejecimiento poblacional</strong> (Índice Rosset = 17.6)</li>
+                <li>La <strong>Hipertensión Arterial</strong> es el principal problema de salud con una prevalencia del 53.5%</li>
+                <li>El <strong>sedentarismo</strong> afecta al 29.0% de la población - principal factor de riesgo modificable</li>
+                <li>Se requiere fortalecer los programas de <strong>promoción de salud</strong> y <strong>prevención de enfermedades</strong></li>
+            </ul>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Documento generado por el equipo de salud de Cagua</p>
+            <p>Reporte Demográfico y de Salud - Cagua | 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        // Gráfico de población
+        const poblacionData = [{"grupo_etario": "Menores de 1 año", "masculino": 3, "femenino": 2, "total": 5}, {"grupo_etario": "1 a 4 años", "masculino": 30, "femenino": 20, "total": 50}, {"grupo_etario": "5 a 10 años", "masculino": 40, "femenino": 35, "total": 75}, {"grupo_etario": "11 a 15 años", "masculino": 40, "femenino": 50, "total": 90}, {"grupo_etario": "16 a 20 años", "masculino": 68, "femenino": 70, "total": 138}, {"grupo_etario": "21 a 25 años", "masculino": 92, "femenino": 50, "total": 142}, {"grupo_etario": "26 a 30 años", "masculino": 98, "femenino": 50, "total": 148}, {"grupo_etario": "31 a 35 años", "masculino": 100, "femenino": 80, "total": 180}, {"grupo_etario": "36 a 40 años", "masculino": 140, "femenino": 190, "total": 330}, {"grupo_etario": "41 a 45 años", "masculino": 90, "femenino": 286, "total": 376}, {"grupo_etario": "46 a 50 años", "masculino": 170, "femenino": 100, "total": 270}, {"grupo_etario": "51 a 55 años", "masculino": 95, "femenino": 50, "total": 145}, {"grupo_etario": "56 a 59 años", "masculino": 100, "femenino": 350, "total": 450}, {"grupo_etario": "60 a 64 años", "masculino": 130, "femenino": 130, "total": 260}, {"grupo_etario": "65 a 69 años", "masculino": 75, "femenino": 100, "total": 175}, {"grupo_etario": "71 a 75 años", "masculino": 60, "femenino": 40, "total": 100}, {"grupo_etario": "76 a 80 años", "masculino": 80, "femenino": 20, "total": 100}, {"grupo_etario": "Más de 80 años", "masculino": 50, "femenino": 20, "total": 70}];
+        
+        const fig1 = {
+            data: [
+                {
+                    y: poblacionData.map(d => d.grupo_etario),
+                    x: poblacionData.map(d => d.masculino),
+                    name: 'Masculino',
+                    type: 'bar',
+                    orientation: 'h',
+                    marker: { color: '#3498db' }
+                },
+                {
+                    y: poblacionData.map(d => d.grupo_etario),
+                    x: poblacionData.map(d => -d.femenino),
+                    name: 'Femenino',
+                    type: 'bar',
+                    orientation: 'h',
+                    marker: { color: '#e74c3c' }
+                }
+            ],
+            layout: {
+                title: 'Pirámide Poblacional',
+                barmode: 'relative',
+                height: 600,
+                template: 'plotly_white'
+            }
+        };
+        
+        Plotly.newPlot('populationChart', fig1.data, fig1.layout);
+        
+        // Gráfico de morbilidad
+        const enfermedadesData = [{"enfermedad": "HTA", "total": 469, "prevalencia": 53.5}, {"enfermedad": "Asma Bronquial", "total": 106, "prevalencia": 14.6}, {"enfermedad": "Diabetes Mellitus", "total": 89, "prevalencia": 14.1}, {"enfermedad": "Hipertiroidismo", "total": 21, "prevalencia": 7.4}, {"enfermedad": "Epilepsia", "total": 3, "prevalencia": 3.6}, {"enfermedad": "Cardiopat├¡a isqu├®mica", "total": 17, "prevalencia": 3.0}, {"enfermedad": "ECV", "total": 12, "prevalencia": 0.5}];
+        
+        const fig2 = {
+            data: [
+                {
+                    y: enfermedadesData.slice(0,5).map(d => d.enfermedad),
+                    x: enfermedadesData.slice(0,5).map(d => d.total),
+                    type: 'bar',
+                    orientation: 'h',
+                    marker: { color: '#e74c3c' },
+                    text: enfermedadesData.slice(0,5).map(d => d.total),
+                    textposition: 'outside'
+                }
+            ],
+            layout: {
+                title: 'Top 5 Enfermedades Crónicas',
+                height: 400,
+                template: 'plotly_white'
+            }
+        };
+        
+        Plotly.newPlot('morbidityChart', fig2.data, fig2.layout);
+        
+        // Gráfico de factores de riesgo
+        const riesgosData = [{"factor": "Sedentarismo", "total": 300, "porcentaje_poblacion": 29.0}, {"factor": "Malos h├íbitos alimentarios", "total": 269, "porcentaje_poblacion": 8.0}, {"factor": "Obesidad", "total": 190, "porcentaje_poblacion": 5.0}, {"factor": "Accidentes", "total": 52, "porcentaje_poblacion": 2.0}, {"factor": "Conducta sexual inadecuada", "total": 27, "porcentaje_poblacion": 1.0}];
+        
+        const fig3 = {
+            data: [
+                {
+                    y: riesgosData.map(d => d.factor),
+                    x: riesgosData.map(d => d.total),
+                    type: 'bar',
+                    orientation: 'h',
+                    marker: { color: '#f39c12' },
+                    text: riesgosData.map(d => d.total),
+                    textposition: 'outside'
+                }
+            ],
+            layout: {
+                title: 'Factores de Riesgo Modificables',
+                height: 400,
+                template: 'plotly_white'
+            }
+        };
+        
+        Plotly.newPlot('riskChart', fig3.data, fig3.layout);
+    </script>
+</body>
+</html>

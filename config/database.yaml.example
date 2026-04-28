@@ -1,0 +1,7 @@
+# config/database.yaml
+database:
+  host: localhost
+  user: [TU USUARIO]
+  password: [TU PASSWORD]
+  database: community_health
+  port: 3306
